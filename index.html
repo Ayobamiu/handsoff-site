@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HandsOff: hand off Mac and web tasks, keep your screen</title>
-<meta name="description" content="HandsOff is a Mac app that does tasks in websites and Mac apps on a hidden desktop, signed in as you, while you keep working. Ask with ⌥Space, schedule chores, watch pages, or let Claude Code and Codex hand it tasks.">
+<meta name="description" content="HandsOff is a Mac app that does tasks in websites and Mac apps on a hidden desktop, signed in as you, while you keep working. Ask with ⌥Space, schedule chores, or let Claude Code and Codex hand it tasks.">
 <meta property="og:title" content="HandsOff: hand it off, keep your screen">
 <meta property="og:description" content="A Mac agent that works on a hidden desktop, signed in as you, while you keep working.">
 <meta property="og:image" content="https://usehandsoff.com/img/og.png">
@@ -34,14 +34,14 @@
 <main id="top">
 
 <section class="hero">
-  <p class="eyebrow"><span class="dot"></span>For Mac · free beta</p>
+  <p class="eyebrow"><span class="dot"></span>For Mac · start free</p>
   <h1>Hand it off.<br>Keep your screen.</h1>
   <p class="lede">HandsOff does the clicking in websites and Mac apps for you, on a hidden desktop and signed in as you. Your mouse, keyboard and windows stay yours the whole time.</p>
   <div class="cta">
     <a class="btn" data-download href="#get"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span data-download-label>Download for Mac</span></a>
     <a class="btn ghost" href="#how">See how it works</a>
   </div>
-  <p class="fine">macOS 14 or later · Apple Silicon · runs on Claude with your own API key</p>
+  <p class="fine">macOS 14 or later · Apple Silicon · $3 of free usage to start, no card</p>
   <p class="fine mobile-only">On your phone? Open this page on your Mac to install.</p>
 
   <div class="stage" aria-label="HandsOff working behind your windows">
@@ -70,7 +70,6 @@
 <section class="strip">
   <span><kbd>⌥ Space</kbd> Ask</span>
   <span>⏰ Schedule it</span>
-  <span>👁 Watch a page</span>
   <span>↪ From Claude Code, Codex, Cursor</span>
 </section>
 
@@ -122,20 +121,6 @@
   <img class="shot" src="img/schedules.png" alt="HandsOff Schedules: a learned morning inbox summary, daily invoice downloads and standup notes" width="480">
 </section>
 
-<section class="block split">
-  <div>
-    <p class="kicker">Watch</p>
-    <h2>Tell me when this page changes</h2>
-    <p>Any page, including ones you're signed in to. Watches are checked on your Mac, in HandsOff's browser, and cost nothing. Turn a watch to <em>live</em> and it keeps the page open and alerts you within seconds of a change. It can also act on what it sees, and asks you first before anything risky.</p>
-    <ul class="checks">
-      <li>"Tell me when the Raspberry Pi 5 is back in stock"</li>
-      <li>"Watch my portal for new shifts over $250 a day"</li>
-      <li>"When a 2-bed under $2,000 shows up, send me the link"</li>
-    </ul>
-  </div>
-  <img class="shot" src="img/watches-live-detail.png" alt="HandsOff Watches: a live watch on a desk lamp that just changed to In stock, checked on this Mac at no cost" width="620">
-</section>
-
 <section id="agents" class="block agents">
   <p class="kicker">For agents</p>
   <h2>The hands your other agents are missing</h2>
@@ -175,12 +160,16 @@ card_declined: …</pre>
 
 <section id="costs" class="block costs">
   <h2>Costs, plainly</h2>
-  <p class="sub">HandsOff is free during the beta. It runs on Claude with your own Anthropic API key, so you pay Anthropic only for what you use.</p>
+  <p class="sub">The app is free. Tasks run on Claude, and you pay only for what they use. Start with <b>$3 of free usage</b>: just your email, no API key, no card. After that, either:</p>
+  <div class="table">
+    <div><span><b>Buy credit</b>: card payment through Stripe, credit never expires</span><b>$10 gets you $8 of usage</b></div>
+    <div><span><b>Use your own Anthropic API key</b>: you pay Anthropic directly</span><b>no markup</b></div>
+  </div>
+  <p class="sub">What tasks typically cost:</p>
   <div class="table">
     <div><span>A quick look-up, like the top stories on a page</span><b>about 10¢</b></div>
     <div><span>Filling in a form</span><b>about 10–40¢, depending on length</b></div>
     <div><span>A learned scheduled routine</span><b>about 1–3¢ a run</b></div>
-    <div><span>Page watches</span><b>free, checked on your Mac</b></div>
   </div>
   <p class="fine">Every task stops at a limit you set (default $1.50) and tells you. The main window shows what you've spent this week.</p>
 </section>
@@ -188,21 +177,21 @@ card_declined: …</pre>
 <section class="block privacy">
   <h2>Private by design</h2>
   <div class="grid3">
-    <article><h3>No server in the middle</h3><p>With your own key, HandsOff talks to Anthropic directly. Your key lives in your Mac's Keychain.</p></article>
+    <article><h3>Your key, or our credit</h3><p>With your own key, HandsOff talks to Anthropic directly and the key stays in your Mac's Keychain. With HandsOff credit, requests pass through our server, which records what each step cost, never what's in it.</p></article>
     <article><h3>Sends only what the task needs</h3><p>Your request, the text of pages and screenshots of the windows it works in. Nothing else leaves your Mac.</p></article>
-    <article><h3>Your history stays home</h3><p>Conversations, memory, schedules, watches and logs are files on your Mac. Read them, edit them, delete them.</p></article>
+    <article><h3>Your history stays home</h3><p>Conversations, memory, schedules and logs are files on your Mac. Read them, edit them, delete them.</p></article>
   </div>
   <p class="fine"><a href="privacy.html">Read the privacy policy</a></p>
 </section>
 
 <section id="faq" class="block faq">
   <h2>Questions</h2>
-  <details><summary>What do I need?</summary><p>A Mac with Apple Silicon running macOS 14 or later, and an Anthropic API key (<a href="https://console.anthropic.com/" rel="noopener">get one here</a>). Setup takes about two minutes: see the <a href="install.html">install guide</a>.</p></details>
-  <details><summary>How is this different from other computer-use agents?</summary><p>Most drive your real screen: you watch, and you can't use your Mac until they're done. HandsOff works on a hidden desktop and in its own browser, signed in as you, so you keep working. On top of that it schedules chores, watches pages for free, and takes tasks from your other agents.</p></details>
+  <details><summary>What do I need?</summary><p>A Mac with Apple Silicon running macOS 14 or later, and an email address: you start with $3 of free usage. Have an Anthropic API key? Use that instead (<a href="https://console.anthropic.com/" rel="noopener">get one here</a>). Setup takes about two minutes: see the <a href="install.html">install guide</a>.</p></details>
+  <details><summary>How is this different from other computer-use agents?</summary><p>Most drive your real screen: you watch, and you can't use your Mac until they're done. HandsOff works on a hidden desktop and in its own browser, signed in as you, so you keep working. On top of that it schedules chores and takes tasks from your other agents.</p></details>
   <details><summary>Which permissions does it ask for, and why?</summary><p><b>Accessibility</b> to read and press controls in apps, and <b>Screen Recording</b> to see the windows it works in. Voice asks for the microphone and speech recognition the first time you hold ⌥Space. If Safari is your default browser and you want to copy sign-ins from it, it asks for access to Safari's data. Settings › Permissions shows each one and what it's for.</p></details>
   <details><summary>Will it do something I didn't want?</summary><p>It asks before sending, posting, paying or deleting, and that rule holds even when another agent hands it the task. You can pause or stop with one click, and every step is recorded so you can see exactly what it did.</p></details>
   <details><summary>What can't it do yet?</summary><p>A few steps in Mac apps (menus, drags, clicks at a spot) need the app in front, so HandsOff waits until you step away for a few seconds, or you can say "do it now". Windows on another Space, like a full-screen app, are out of its reach. It doesn't run on Intel Macs or Windows yet.</p></details>
-  <details><summary>Is it open source?</summary><p>No. The app is free during the beta, and builds and release notes are public on GitHub. Updates install themselves.</p></details>
+  <details><summary>Is it open source?</summary><p>No. The app is free, signed and notarized by Apple, and its release notes are public on GitHub. Updates install themselves.</p></details>
   <details><summary>I found a bug / I have an idea.</summary><p>Menu bar › Send Feedback, or <a href="https://github.com/Ayobamiu/handsoff-releases/issues/new" rel="noopener">open an issue</a>. Every report is read.</p></details>
 </section>
 
@@ -211,7 +200,7 @@ card_declined: …</pre>
   <h2>Give your Mac a second pair of hands</h2>
   <a class="btn" data-download href="#get"><span data-download-label>Download for Mac</span></a>
   <p class="fine mobile-only">On your phone? Open this page on your Mac to install.</p>
-  <p class="fine" data-download-note>Free beta · macOS 14+ · Apple Silicon</p>
+  <p class="fine" data-download-note>Start free · macOS 14+ · Apple Silicon</p>
 </section>
 
 </main>
