@@ -183,3 +183,6 @@ footer a { color: var(--mute); }
 .doc p, .doc li { color: #C4C5CC; }
 .doc ol li { margin-bottom: 14px; }
 .doc .note { background: var(--bg2); border: 1px solid var(--line); border-left: 3px solid var(--orange); border-radius: 10px; padding: 16px 20px; }
+
+.mobile-only { display: none; }
+@media (max-width: 720px), (hover: none) and (pointer: coarse) { .mobile-only { display: block; } }
