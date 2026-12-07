@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HandsOff: hand off Mac and web tasks, keep your screen</title>
-<meta name="description" content="HandsOff is a Mac app that does tasks in websites and Mac apps on a hidden desktop, signed in as you, while you keep working. Ask with ⌥Space, schedule chores, or let Claude Code and Codex hand it tasks.">
-<meta property="og:title" content="HandsOff: hand it off, keep your screen">
-<meta property="og:description" content="A Mac agent that works on a hidden desktop, signed in as you, while you keep working.">
+<title>HandsOff: an agent for your Mac that works in the background</title>
+<meta name="description" content="HandsOff is a Mac app that does tasks in websites and Mac apps on a hidden desktop, signed in as you, while you keep working. Ask it directly, schedule chores, or let Claude Code and Codex hand it the steps they can't do.">
+<meta property="og:title" content="HandsOff: an agent for your Mac that works in the background">
+<meta property="og:description" content="It does the clicking in websites and Mac apps, signed in as you, while you keep working.">
 <meta property="og:image" content="https://usehandsoff.com/img/og.png">
 <meta property="og:url" content="https://usehandsoff.com/">
 <link rel="canonical" href="https://usehandsoff.com/">
@@ -14,195 +14,99 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
 
 <header class="nav">
-  <a class="brand" href="#top"><img src="img/icon-512.png" alt="" width="28" height="28">HandsOff</a>
+  <a class="brand" href="#top"><img src="img/icon-512.png" alt="" width="24" height="24">HandsOff</a>
   <nav>
-    <a href="#how">How it works</a>
-    <a href="#agents">For agents</a>
-    <a href="#costs">Costs</a>
+    <a href="#costs">Pricing</a>
+    <a href="install.html">Install</a>
     <a href="#faq">FAQ</a>
     <a class="btn small" data-download href="#get">Download</a>
   </nav>
 </header>
 
 <main id="top">
+  <section class="hero">
+    <h1>An agent for your Mac that works in the background.</h1>
+    <p class="lede">HandsOff does the clicking in websites and Mac apps for you, signed in as you, on a desktop you never see. Your mouse, keyboard and windows stay yours the whole time.</p>
+    <div class="cta">
+      <a class="btn" data-download href="#get"><span data-download-label>Download for Mac</span></a>
+      <span class="fine" data-download-note>Start free with $3 of usage. No card. macOS 14+, Apple Silicon.</span>
+    </div>
+  </section>
 
-<section class="hero">
-  <p class="eyebrow"><span class="dot"></span>For Mac · start free</p>
-  <h1>Hand it off.<br>Keep your screen.</h1>
-  <p class="lede">HandsOff does the clicking in websites and Mac apps for you, on a hidden desktop and signed in as you. Your mouse, keyboard and windows stay yours the whole time.</p>
-  <div class="cta">
-    <a class="btn" data-download href="#get"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span data-download-label>Download for Mac</span></a>
-    <a class="btn ghost" href="#how">See how it works</a>
-  </div>
-  <p class="fine">macOS 14 or later · Apple Silicon · $3 of free usage to start, no card</p>
-  <p class="fine mobile-only">On your phone? Open this page on your Mac to install.</p>
+  <figure class="film">
+    <video src="media/handsoff-demo.mp4" poster="media/handsoff-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata"
+           aria-label="Claude Code asks HandsOff to add a DNS record in Namecheap. HandsOff does it in its own browser while the terminal stays in front."></video>
+    <figcaption>Claude Code needs a DNS record added in Namecheap, which has no API for it. It hands the step to HandsOff, which does it in its own browser and reports back. Real recording, sped up.</figcaption>
+  </figure>
 
-  <div class="stage" aria-label="HandsOff working behind your windows">
-    <div class="desk">
-      <div class="win you">
-        <div class="bar"><i></i><i></i><i></i><span>Your work</span></div>
-        <div class="lines"><b style="width:62%"></b><b style="width:48%"></b><b style="width:71%"></b><b style="width:35%"></b><b style="width:58%"></b><b style="width:66%"></b><b style="width:42%"></b><b style="width:54%"></b></div>
-        <div class="cursor-note">your cursor, your keyboard</div>
+  <section class="prose">
+    <h2>Three ways to use it</h2>
+    <div class="ways">
+      <div>
+        <h3>Ask</h3>
+        <p>Press <kbd>⌥ Space</kbd> anywhere and type, or hold it and talk. "Download last month's invoices from my billing portal into Documents." It goes off and does it; the result is waiting in the menu bar when you look.</p>
       </div>
-      <img class="shot card" src="img/1-working.png" alt="HandsOff's task card: Working, step 4 of 5, finding the cheapest flight from Lagos to London" width="440">
-    </div>
-    <div class="hidden-desk">
-      <div class="hd-label">Hidden desktop · you never see this</div>
-      <div class="win ghost">
-        <div class="bar"><i></i><i></i><i></i><span>HandsOff's browser</span></div>
-        <div class="fake-page">
-          <div class="row"><b></b><em>£412</em></div>
-          <div class="row hl"><b></b><em>£389</em></div>
-          <div class="row"><b></b><em>£455</em></div>
-        </div>
+      <div>
+        <h3>Hand off from your agent</h3>
+        <p>Claude Code, Codex, Cursor and Claude Desktop can pass HandsOff the steps they can't do themselves: a dashboard, a settings page, a form with no API. One click in Settings connects them.</p>
+      </div>
+      <div>
+        <h3>Schedule</h3>
+        <p>"Every weekday at 8, list what in my inbox needs a reply." Checks that only read pages learn a routine and get cheaper each run. Nothing scheduled runs while you sleep unless you say so.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="strip">
-  <span><kbd>⌥ Space</kbd> Ask</span>
-  <span>⏰ Schedule it</span>
-  <span>↪ From Claude Code, Codex, Cursor</span>
-</section>
+  <section class="prose narrow">
+    <h2>It stays out of your way</h2>
+    <p>Most computer-use agents take over your screen while you wait. HandsOff works in its own browser and on a hidden desktop, so you can keep typing in the window you're in. Open its browser beside your work when you want to watch.</p>
+    <p>When it needs you, for a sign-in, a code, or your OK before it sends, posts, pays or deletes, a small card drops from the menu bar with one button. It doesn't take your keyboard or cover what you're reading. If you're busy, it reminds you once.</p>
+    <p>It's signed in as you. Sign in once in its browser and it stays signed in, or copy one site's sign-in from Chrome, Arc, Brave, Edge or Safari.</p>
+  </section>
 
-<section id="how" class="block">
-  <h2>Works beside you, not on you</h2>
-  <p class="sub">Most computer-use agents take over your screen while you wait. HandsOff was built so you never have to stop.</p>
-  <div class="grid3">
-    <article>
-      <div class="ico">▢</div>
-      <h3>A hidden desktop</h3>
-      <p>Mac apps it opens go to a virtual screen you never see. It reads them, presses buttons and fills fields there while you keep typing in yours.</p>
-    </article>
-    <article>
-      <div class="ico">◎</div>
-      <h3>Its own browser</h3>
-      <p>Web tasks run in HandsOff's built-in browser, with real clicks and typing that never touch your cursor. Open it beside HandsOff any time to watch or take over.</p>
-    </article>
-    <article>
-      <div class="ico warn">●</div>
-      <h3>Comes to you only when it must</h3>
-      <p>A sign-in, a code, a captcha: an orange dot appears in the menu bar and the step waits for you. It never grabs focus or covers what you're reading.</p>
-    </article>
-  </div>
-</section>
+  <section class="prose narrow" id="costs">
+    <h2>What it costs</h2>
+    <p>The app is free. Tasks run on Claude, and you pay for what they use.</p>
+    <dl class="prices">
+      <dt>To start</dt><dd>$3 of usage, free. Just your email: no API key, no card.</dd>
+      <dt>After that</dt><dd>$10 buys $8 of usage, paid by card through Stripe. Credit doesn't expire.</dd>
+      <dt>Or</dt><dd>Use your own Anthropic API key. You pay Anthropic directly, with no markup.</dd>
+    </dl>
+    <p class="fine">A quick look-up costs about 10¢, filling in a form 10–40¢, a learned scheduled check 1–3¢. Every task stops at a limit you set (default $1.50).</p>
+  </section>
 
-<section class="block split">
-  <div>
-    <p class="kicker">Ask</p>
-    <h2>Tap ⌥Space. Type it, or say it.</h2>
-    <p>Hold ⌥Space and talk, let go to send. It picks up what you're looking at, like the email with the trip dates, so you don't have to spell it out. Send it to the background and get back to work: it shows up in your list when it's done, with the answer first and the steps folded away.</p>
-    <ul class="checks">
-      <li>"Find the cheapest flight from Lagos to London for this date"</li>
-      <li>"Download last month's invoices from Stripe into my Taxes folder"</li>
-      <li>"Apply to this job with my resume"</li>
-    </ul>
-  </div>
-  <div class="shots">
-    <img class="shot" src="img/10-bar.png" alt="The ⌥Space box with a request and a context chip from Mail" width="560">
-    <img class="shot offset" src="img/2-result.png" alt="A finished task: the result first, details below" width="340">
-  </div>
-</section>
+  <section class="prose narrow">
+    <h2>Private by default</h2>
+    <p>Your history, memory, schedules and logs are files on your Mac. HandsOff sends Claude your request and what it needs to see: the text of the pages it works in and screenshots of those windows. With your own key it talks to Anthropic directly. With HandsOff credit, requests pass through our server, which records what each step cost and never what's in it. <a href="privacy.html">Privacy policy</a>.</p>
+  </section>
 
-<section class="block split rev">
-  <div>
-    <p class="kicker">Schedule</p>
-    <h2>Chores that run themselves, and get cheaper</h2>
-    <p>"Every weekday at 8, summarize what needs a reply in my inbox." Scheduled runs work minimized on the hidden desktop and notify you when they finish. After a run that only reads pages, HandsOff learns the routine: next time it opens those pages itself and makes a single Claude call, for a cent or two. If nothing changed, it doesn't call Claude at all.</p>
-  </div>
-  <img class="shot" src="img/schedules.png" alt="HandsOff Schedules: a learned morning inbox summary, daily invoice downloads and standup notes" width="480">
-</section>
+  <section class="prose narrow" id="faq">
+    <h2>Questions</h2>
+    <details><summary>What do I need?</summary>
+      <p>A Mac with Apple Silicon on macOS 14 or later, and an email address. Setup takes about two minutes: see the <a href="install.html">install guide</a>.</p></details>
+    <details><summary>Which permissions does it ask for?</summary>
+      <p>Accessibility, to read and press controls in apps, and Screen Recording, to see the windows it works in. The microphone only if you talk to it. Full Disk Access only if you want to copy sign-ins from Safari. Settings › Permissions shows each one and why.</p></details>
+    <details><summary>Will it do something I didn't want?</summary>
+      <p>It asks before sending, posting, paying or deleting, and only you can say yes: an agent that hands it a task can't approve those for you. You can pause or stop any task, and every step is recorded.</p></details>
+    <details><summary>What can't it do yet?</summary>
+      <p>Some steps in Mac apps, like menus and drags, need the app in front for a moment, so HandsOff asks to borrow your screen, or waits until you step away. It doesn't run on Intel Macs or Windows yet.</p></details>
+    <details><summary>Is it open source?</summary>
+      <p>No. The app is free, signed and notarized by Apple, and its release notes are public on GitHub. Updates install themselves.</p></details>
+    <details><summary>I found a bug, or have an idea.</summary>
+      <p>Menu bar › Send Feedback, or <a href="https://github.com/Ayobamiu/handsoff-releases/issues/new" rel="noopener">open an issue</a>. Every report is read.</p></details>
+  </section>
 
-<section id="agents" class="block agents">
-  <p class="kicker">For agents</p>
-  <h2>The hands your other agents are missing</h2>
-  <p class="sub">Claude Code and Codex are great until the task needs a website or a Mac app with no API: a dashboard, a settings screen, a form. Connect them to HandsOff in one click (Settings › Connected agents) and they hand those steps over, signed in as you, without touching your screen.</p>
-  <div class="code-wrap">
-    <div class="code">
-      <div class="c-head"><span>Claude Code</span></div>
-<pre><span class="u">› deploy, then check Stripe for failed payments today</span>
-
-<span class="t">● handsoff_run</span>
-  task: "In the Stripe dashboard, list today's
-         failed payments"
-  return: "a list of {customer, amount, reason}"
-  <span class="g">⎿ done in 41s · 3 failed payments</span>
-
-Deployed. Three payments failed today, all
-card_declined: …</pre>
-    </div>
-    <ul class="checks tight">
-      <li>Works with Claude Code, Codex, Claude Desktop, Cursor, or anything that speaks MCP</li>
-      <li>Approvals only come from you: sending, posting, paying and deleting are always asked in HandsOff, even when the agent says to go ahead</li>
-      <li>Each agent sees only its own tasks; a <code>handsoff run</code> CLI covers agents without MCP</li>
-    </ul>
-  </div>
-</section>
-
-<section class="block grid2">
-  <article>
-    <h3>Signed in as you</h3>
-    <p>Already signed in to a site in Chrome, Arc, Brave, Edge or Safari? One click copies that site's sign-in, and only that site's, into HandsOff's browser. It never happens on its own unless you let scheduled tasks do it. Or sign in once in HandsOff's browser and it stays signed in.</p>
-  </article>
-  <article>
-    <h3>You approve what matters</h3>
-    <p>Before it sends, posts, pays or deletes anything, it asks, with buttons, never by taking your keyboard. Pause or stop any time. Every task has a spending limit, and you can read every step it took afterwards.</p>
-  </article>
-</section>
-
-<section id="costs" class="block costs">
-  <h2>Costs, plainly</h2>
-  <p class="sub">The app is free. Tasks run on Claude, and you pay only for what they use. Start with <b>$3 of free usage</b>: just your email, no API key, no card. After that, either:</p>
-  <div class="table">
-    <div><span><b>Buy credit</b>: card payment through Stripe, credit never expires</span><b>$10 gets you $8 of usage</b></div>
-    <div><span><b>Use your own Anthropic API key</b>: you pay Anthropic directly</span><b>no markup</b></div>
-  </div>
-  <p class="sub">What tasks typically cost:</p>
-  <div class="table">
-    <div><span>A quick look-up, like the top stories on a page</span><b>about 10¢</b></div>
-    <div><span>Filling in a form</span><b>about 10–40¢, depending on length</b></div>
-    <div><span>A learned scheduled routine</span><b>about 1–3¢ a run</b></div>
-  </div>
-  <p class="fine">Every task stops at a limit you set (default $1.50) and tells you. The main window shows what you've spent this week.</p>
-</section>
-
-<section class="block privacy">
-  <h2>Private by design</h2>
-  <div class="grid3">
-    <article><h3>Your key, or our credit</h3><p>With your own key, HandsOff talks to Anthropic directly and the key stays in your Mac's Keychain. With HandsOff credit, requests pass through our server, which records what each step cost, never what's in it.</p></article>
-    <article><h3>Sends only what the task needs</h3><p>Your request, the text of pages and screenshots of the windows it works in. Nothing else leaves your Mac.</p></article>
-    <article><h3>Your history stays home</h3><p>Conversations, memory, schedules and logs are files on your Mac. Read them, edit them, delete them.</p></article>
-  </div>
-  <p class="fine"><a href="privacy.html">Read the privacy policy</a></p>
-</section>
-
-<section id="faq" class="block faq">
-  <h2>Questions</h2>
-  <details><summary>What do I need?</summary><p>A Mac with Apple Silicon running macOS 14 or later, and an email address: you start with $3 of free usage. Have an Anthropic API key? Use that instead (<a href="https://console.anthropic.com/" rel="noopener">get one here</a>). Setup takes about two minutes: see the <a href="install.html">install guide</a>.</p></details>
-  <details><summary>How is this different from other computer-use agents?</summary><p>Most drive your real screen: you watch, and you can't use your Mac until they're done. HandsOff works on a hidden desktop and in its own browser, signed in as you, so you keep working. On top of that it schedules chores and takes tasks from your other agents.</p></details>
-  <details><summary>Which permissions does it ask for, and why?</summary><p><b>Accessibility</b> to read and press controls in apps, and <b>Screen Recording</b> to see the windows it works in. Voice asks for the microphone and speech recognition the first time you hold ⌥Space. If Safari is your default browser and you want to copy sign-ins from it, it asks for access to Safari's data. Settings › Permissions shows each one and what it's for.</p></details>
-  <details><summary>Will it do something I didn't want?</summary><p>It asks before sending, posting, paying or deleting, and that rule holds even when another agent hands it the task. You can pause or stop with one click, and every step is recorded so you can see exactly what it did.</p></details>
-  <details><summary>What can't it do yet?</summary><p>A few steps in Mac apps (menus, drags, clicks at a spot) need the app in front, so HandsOff waits until you step away for a few seconds, or you can say "do it now". Windows on another Space, like a full-screen app, are out of its reach. It doesn't run on Intel Macs or Windows yet.</p></details>
-  <details><summary>Is it open source?</summary><p>No. The app is free, signed and notarized by Apple, and its release notes are public on GitHub. Updates install themselves.</p></details>
-  <details><summary>I found a bug / I have an idea.</summary><p>Menu bar › Send Feedback, or <a href="https://github.com/Ayobamiu/handsoff-releases/issues/new" rel="noopener">open an issue</a>. Every report is read.</p></details>
-</section>
-
-<section id="get" class="block final">
-  <img src="img/icon-512.png" alt="" width="96" height="96">
-  <h2>Give your Mac a second pair of hands</h2>
-  <a class="btn" data-download href="#get"><span data-download-label>Download for Mac</span></a>
-  <p class="fine mobile-only">On your phone? Open this page on your Mac to install.</p>
-  <p class="fine" data-download-note>Start free · macOS 14+ · Apple Silicon</p>
-</section>
-
+  <section class="get" id="get">
+    <a class="btn" data-download href="https://github.com/Ayobamiu/handsoff-releases/releases"><span data-download-label>Download for Mac</span></a>
+    <p class="fine">Start free · macOS 14+ · Apple Silicon. On your phone? Open this page on your Mac.</p>
+  </section>
 </main>
 
 <footer>
@@ -210,21 +114,21 @@ card_declined: …</pre>
   <a href="install.html">Install guide</a>
   <a href="privacy.html">Privacy</a>
   <a href="https://github.com/Ayobamiu/handsoff-releases/releases" rel="noopener">Releases</a>
-  <a href="https://github.com/Ayobamiu/handsoff-releases/issues/new" rel="noopener">Feedback</a>
+  <a href="mailto:privacy@usehandsoff.com">Contact</a>
 </footer>
 
 <script src="config.js"></script>
 <script>
-  // One place controls the download buttons: config.js
-  (function () {
-    var c = window.HANDSOFF || {};
-    document.querySelectorAll('[data-download]').forEach(function (a) {
-      a.href = c.downloadUrl || c.fallbackUrl || '#get';
-      if (c.downloadUrl) a.setAttribute('download', '');
-    });
-    if (c.label) document.querySelectorAll('[data-download-label]').forEach(function (s) { s.textContent = c.label; });
-    if (c.note) document.querySelectorAll('[data-download-note]').forEach(function (s) { s.textContent = c.note; });
-  })();
+// One place controls the download buttons: config.js
+(function () {
+  var c = window.HANDSOFF || {};
+  document.querySelectorAll('[data-download]').forEach(function (a) {
+    a.href = c.downloadUrl || c.fallbackUrl || '#get';
+    if (c.downloadUrl) a.setAttribute('download', '');
+  });
+  if (c.label) document.querySelectorAll('[data-download-label]').forEach(function (s) { s.textContent = c.label; });
+  if (c.note) document.querySelectorAll('[data-download-note]').forEach(function (s) { s.textContent = c.note; });
+})();
 </script>
 </body>
 </html>
