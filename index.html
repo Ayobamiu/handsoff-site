@@ -32,72 +32,68 @@
 
 <main id="top">
   <section class="hero">
-    <h1>An agent for your Mac that works in the background.</h1>
-    <p class="lede">HandsOff does the clicking in websites and Mac apps for you, signed in as you, on a desktop you never see. Your mouse, keyboard and windows stay yours the whole time.</p>
+    <h1>The hands your AI agent is missing. <span>When Claude Code or Cursor hits a website with no API, it hands the clicking to HandsOff, which does it on your Mac, signed in as you, while you keep working.</span></h1>
     <div class="cta">
-      <a class="btn" data-download href="#get"><span data-download-label>Download for Mac</span></a>
-      <span class="fine" data-download-note>Start free with $3 of usage. No card. macOS 14+, Apple Silicon.</span>
+      <a class="btn" data-download href="#get"><span data-download-label>Download for Mac</span><span aria-hidden="true">&nbsp;↓</span></a>
+      <a class="btn alt" href="#demo-2">See it work ↓</a>
+      <span class="fine" data-download-note>Start free with $3. No card. macOS 14+, Apple Silicon.</span>
     </div>
+    <ul class="trust">
+      <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>Asks before anything you can't undo</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>Works on a hidden desktop, never your screen</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>Your sign-ins stay on your Mac</li>
+    </ul>
   </section>
 
-  <figure class="film">
-    <div class="demos" role="tablist" aria-label="Demos">
-      <button role="tab" aria-selected="true" data-demo="0"><b>Your agent hands off</b><span>Claude Code + Namecheap</span></button>
-      <button role="tab" aria-selected="false" data-demo="1"><b>Test what it built</b><span>A localhost app</span></button>
-      <button role="tab" aria-selected="false" data-demo="2"><b>Hand off a chore</b><span>A YouTube upload</span></button>
+  <figure class="demo hero-demo">
+    <div class="stage">
+      <span class="tag">1 of 3 · Your agent hands off</span>
+      <video src="media/handsoff-demo-crop.mp4" poster="media/handsoff-demo-crop-poster.jpg" autoplay muted loop playsinline controls preload="metadata"
+             aria-label="Claude Code asks HandsOff to add a DNS record in Namecheap. HandsOff does it in its own browser while the terminal stays in front."></video>
     </div>
-    <video src="media/handsoff-demo.mp4" poster="media/handsoff-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata"
-           aria-label="Claude Code asks HandsOff to add a DNS record in Namecheap. HandsOff does it in its own browser while the terminal stays in front."></video>
-    <figcaption>Claude Code needs a DNS record added in Namecheap, which has no API for it. It hands the step to HandsOff, which does it in its own browser and reports back. Real recording, sped up.</figcaption>
+    <figcaption><span>Claude Code needs a DNS record in Namecheap, which has no API for it. It hands the step to HandsOff, which does it in its own browser and reports back.</span><span class="fine">Real recording, sped up</span></figcaption>
   </figure>
+
+  <section class="usecase" id="demo-2">
+    <div class="text">
+      <span class="num">2 of 3</span>
+      <h2>Test what your agent built</h2>
+      <p>Claude Code just built a web app. HandsOff opens it on localhost and uses it like a person would: uploads, a file that's too big, a delete. It found the Delete button removes the wrong receipt.</p>
+    </div>
+    <div class="stage"><video data-src="media/receipt-box-demo.mp4" poster="media/receipt-box-demo-poster.jpg" muted loop playsinline controls preload="none"
+         aria-label="Claude Code asks HandsOff to test a web app on localhost. HandsOff uploads files, deletes one and finds that Delete removes the wrong receipt."></video></div>
+  </section>
+
+  <section class="usecase flip">
+    <div class="stage"><video data-src="media/youtube-upload-demo.mp4" poster="media/youtube-upload-demo-poster.jpg" muted loop playsinline controls preload="none"
+         aria-label="HandsOff uploads a video to YouTube as unlisted, asks before publishing, and returns the link."></video></div>
+    <div class="text">
+      <span class="num">3 of 3</span>
+      <h2>Hand off a chore</h2>
+      <p>Press <kbd>⌥ Space</kbd> and ask: upload this video to YouTube as unlisted. It works signed in as you, asks before anything goes public, and hands back the link.</p>
+    </div>
+  </section>
   <script>
+  // The other two demos load and play only when they scroll into view.
   (function () {
-    var demos = [
-      { src: 'media/handsoff-demo.mp4', poster: 'media/handsoff-demo-poster.jpg',
-        label: 'Claude Code asks HandsOff to add a DNS record in Namecheap. HandsOff does it in its own browser while the terminal stays in front.',
-        caption: 'Claude Code needs a DNS record added in Namecheap, which has no API for it. It hands the step to HandsOff, which does it in its own browser and reports back. Real recording, sped up.' },
-      { src: 'media/receipt-box-demo.mp4', poster: 'media/receipt-box-demo-poster.jpg',
-        label: 'Claude Code asks HandsOff to test a web app on localhost. HandsOff uploads files, deletes one and finds that Delete removes the wrong receipt.',
-        caption: 'Claude Code just built a small web app. It asks HandsOff to try it like a person would: upload files, try one that is too big, delete one. HandsOff finds a real bug. Real recording, sped up.' },
-      { src: 'media/youtube-upload-demo.mp4', poster: 'media/youtube-upload-demo-poster.jpg',
-        label: 'HandsOff uploads a video to YouTube as unlisted, asks before publishing, and returns the link.',
-        caption: 'Press Option-Space and ask: upload this video to YouTube as unlisted. HandsOff does it signed in as you, asks before it publishes, and hands back the link. Real recording, sped up.' }
-    ];
-    var fig = document.currentScript.previousElementSibling;
-    var v = fig.querySelector('video'), cap = fig.querySelector('figcaption'), tabs = fig.querySelectorAll('[data-demo]');
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        var d = demos[+t.dataset.demo];
-        tabs.forEach(function (o) { o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
-        v.poster = d.poster; v.src = d.src; v.setAttribute('aria-label', d.label); cap.textContent = d.caption;
-        v.play().catch(function () {});
+    var vs = document.querySelectorAll('video[data-src]');
+    if (!('IntersectionObserver' in window)) { vs.forEach(function (v) { v.src = v.dataset.src; }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(function () {}); }
+        else v.pause();
       });
-    });
+    }, { threshold: 0.4 });
+    vs.forEach(function (v) { io.observe(v); });
   })();
   </script>
-
-  <section class="prose">
-    <h2>Three ways to use it</h2>
-    <div class="ways">
-      <div>
-        <h3>Ask</h3>
-        <p>Press <kbd>⌥ Space</kbd> anywhere and type, or hold it and talk. "Download last month's invoices from my billing portal into Documents." It goes off and does it; the result is waiting in the menu bar when you look.</p>
-      </div>
-      <div>
-        <h3>Hand off from your agent</h3>
-        <p>Claude Code, Codex, Cursor and Claude Desktop can pass HandsOff the steps they can't do themselves: a dashboard, a settings page, a form with no API. One click in Settings connects them.</p>
-      </div>
-      <div>
-        <h3>Schedule</h3>
-        <p>"Every weekday at 8, list what in my inbox needs a reply." Checks that only read pages learn a routine and get cheaper each run. Nothing scheduled runs while you sleep unless you say so.</p>
-      </div>
-    </div>
-  </section>
 
   <section class="prose narrow">
     <h2>It stays out of your way</h2>
     <p>Most computer-use agents take over your screen while you wait. HandsOff works in its own browser and on a hidden desktop, so you can keep typing in the window you're in. Open its browser beside your work when you want to watch.</p>
     <p>When it needs you, for a sign-in, a code, or your OK before it sends, posts, pays or deletes, a small card drops from the menu bar with one button. It doesn't take your keyboard or cover what you're reading. If you're busy, it reminds you once.</p>
+    <p>It can also run on a schedule. "Every weekday at 8, list what in my inbox needs a reply." Checks that only read pages learn a routine and get cheaper each run, and nothing scheduled runs while you sleep unless you say so.</p>
     <p>It's signed in as you. Sign in once in its browser and it stays signed in, or copy one site's sign-in from Chrome, Arc, Brave, Edge or Safari.</p>
   </section>
 
