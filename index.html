@@ -41,10 +41,40 @@
   </section>
 
   <figure class="film">
+    <div class="demos" role="tablist" aria-label="Demos">
+      <button role="tab" aria-selected="true" data-demo="0"><b>Your agent hands off</b><span>Claude Code + Namecheap</span></button>
+      <button role="tab" aria-selected="false" data-demo="1"><b>Test what it built</b><span>A localhost app</span></button>
+      <button role="tab" aria-selected="false" data-demo="2"><b>Hand off a chore</b><span>A YouTube upload</span></button>
+    </div>
     <video src="media/handsoff-demo.mp4" poster="media/handsoff-demo-poster.jpg" autoplay muted loop playsinline controls preload="metadata"
            aria-label="Claude Code asks HandsOff to add a DNS record in Namecheap. HandsOff does it in its own browser while the terminal stays in front."></video>
     <figcaption>Claude Code needs a DNS record added in Namecheap, which has no API for it. It hands the step to HandsOff, which does it in its own browser and reports back. Real recording, sped up.</figcaption>
   </figure>
+  <script>
+  (function () {
+    var demos = [
+      { src: 'media/handsoff-demo.mp4', poster: 'media/handsoff-demo-poster.jpg',
+        label: 'Claude Code asks HandsOff to add a DNS record in Namecheap. HandsOff does it in its own browser while the terminal stays in front.',
+        caption: 'Claude Code needs a DNS record added in Namecheap, which has no API for it. It hands the step to HandsOff, which does it in its own browser and reports back. Real recording, sped up.' },
+      { src: 'media/receipt-box-demo.mp4', poster: 'media/receipt-box-demo-poster.jpg',
+        label: 'Claude Code asks HandsOff to test a web app on localhost. HandsOff uploads files, deletes one and finds that Delete removes the wrong receipt.',
+        caption: 'Claude Code just built a small web app. It asks HandsOff to try it like a person would: upload files, try one that is too big, delete one. HandsOff finds a real bug. Real recording, sped up.' },
+      { src: 'media/youtube-upload-demo.mp4', poster: 'media/youtube-upload-demo-poster.jpg',
+        label: 'HandsOff uploads a video to YouTube as unlisted, asks before publishing, and returns the link.',
+        caption: 'Press Option-Space and ask: upload this video to YouTube as unlisted. HandsOff does it signed in as you, asks before it publishes, and hands back the link. Real recording, sped up.' }
+    ];
+    var fig = document.currentScript.previousElementSibling;
+    var v = fig.querySelector('video'), cap = fig.querySelector('figcaption'), tabs = fig.querySelectorAll('[data-demo]');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var d = demos[+t.dataset.demo];
+        tabs.forEach(function (o) { o.setAttribute('aria-selected', o === t ? 'true' : 'false'); });
+        v.poster = d.poster; v.src = d.src; v.setAttribute('aria-label', d.label); cap.textContent = d.caption;
+        v.play().catch(function () {});
+      });
+    });
+  })();
+  </script>
 
   <section class="prose">
     <h2>Three ways to use it</h2>
