@@ -73,7 +73,7 @@
 
   <section class="prose narrow" id="costs">
     <h2>What it costs</h2>
-    <p>The app is free. Tasks run on Claude, and you pay for what they use.</p>
+    <p>The app is free. Tasks run on computer-use AI, and you pay for what they use.</p>
     <dl class="prices">
       <dt>To start</dt><dd>$3 of usage, free. Just your email: no API key, no card.</dd>
       <dt>After that</dt><dd>$10 buys $8 of usage, paid by card through Stripe. Credit doesn't expire.</dd>
@@ -84,7 +84,7 @@
 
   <section class="prose narrow">
     <h2>Private by default</h2>
-    <p>Your history, memory, schedules and logs are files on your Mac. HandsOff sends Claude your request and what it needs to see: the text of the pages it works in and screenshots of those windows. With your own key it talks to Anthropic directly. With HandsOff credit, requests pass through our server, which records what each step cost and never what's in it. <a href="privacy.html">Privacy policy</a>.</p>
+    <p>Your history, memory, schedules and logs are files on your Mac. HandsOff sends the AI provider (Anthropic) your request and what it needs to see: the text of the pages it works in and screenshots of those windows. With your own key it talks to Anthropic directly. With HandsOff credit, requests pass through our server, which records what each step cost and never what's in it. <a href="privacy.html">Privacy policy</a>.</p>
   </section>
 
   <section class="prose narrow" id="faq">
@@ -123,8 +123,8 @@
 (function () {
   var c = window.HANDSOFF || {};
   document.querySelectorAll('[data-download]').forEach(function (a) {
-    a.href = c.downloadUrl || c.fallbackUrl || '#get';
-    if (c.downloadUrl) a.setAttribute('download', '');
+    // The install page starts the download and shows the steps, like a browser's own download page.
+    a.href = c.downloadUrl ? 'install.html?download' : (c.fallbackUrl || '#get');
   });
   if (c.label) document.querySelectorAll('[data-download-label]').forEach(function (s) { s.textContent = c.label; });
   if (c.note) document.querySelectorAll('[data-download-note]').forEach(function (s) { s.textContent = c.note; });

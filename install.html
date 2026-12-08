@@ -8,50 +8,99 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+.started { display: none; border: 1px solid var(--rule); background: var(--surface); border-radius: 14px; padding: 16px 20px; margin: 0 0 8px; font-size: 15.5px; }
+.downloading .started { display: flex; gap: 14px; align-items: center; }
+.started .spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--rule); border-top-color: var(--text); animation: spin 1s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.steps { list-style: none; padding: 0 !important; margin: 28px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; counter-reset: s; }
+.steps li { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 18px 20px 20px; counter-increment: s; }
+.steps li::before { content: counter(s); display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: var(--bg); font-size: 13.5px; font-weight: 600; align-items: center; justify-content: center; margin-bottom: 10px; }
+.steps h3 { font: 600 17px/1.3 var(--sans); margin: 0 0 6px; }
+.steps p { margin: 0; color: var(--muted); font-size: 15px; }
+.pic { height: 128px; border-radius: 12px; background: var(--bg); border: 1px solid var(--rule); margin: 0 0 14px; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 13px; color: var(--muted); position: relative; overflow: hidden; }
+.icon { width: 54px; height: 54px; border-radius: 13px; background: #e88c4a; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.folder { width: 58px; height: 46px; border-radius: 6px; background: #5aa2e6; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.folder::before { content: ""; position: absolute; top: -7px; left: 4px; width: 24px; height: 10px; border-radius: 4px 4px 0 0; background: #5aa2e6; }
+.cap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.arrow { font-size: 26px; color: var(--text); }
+.dl { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; color: var(--text); }
+.dl b { font-weight: 600; }
+.dialog { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 12px 14px; width: 250px; font-size: 12px; color: var(--text); box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.dialog .b { display: flex; gap: 6px; justify-content: flex-end; margin-top: 8px; }
+.dialog .b span { border: 1px solid var(--rule); border-radius: 6px; padding: 2px 10px; }
+.dialog .b span.on { background: #2f6fde; border-color: #2f6fde; color: #fff; }
+.welcome { background: #1d1c20; color: #ecebe6; border-radius: 12px; padding: 12px 14px; width: 250px; font-size: 12px; }
+.welcome .row { display: flex; justify-content: space-between; align-items: center; background: #26252b; border-radius: 7px; padding: 6px 8px; margin-top: 6px; }
+.welcome .ok { color: #7cc48b; } .welcome .al { background: #e88c4a; color: #1d1c20; border-radius: 5px; padding: 1px 7px; font-weight: 600; }
+@media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 <header class="nav">
   <a class="brand" href="index.html"><img src="img/icon-512.png" alt="" width="28" height="28">HandsOff</a>
-  <nav><a href="index.html#faq">FAQ</a><a class="btn small" data-download href="index.html#get">Download</a></nav>
+  <nav><a href="index.html#faq">FAQ</a><a class="btn small" href="install.html?download">Download</a></nav>
 </header>
 <main class="doc">
-  <h1>Install HandsOff</h1>
+  <p class="started"><span class="spin"></span><span>Your download has started. It's in your Downloads folder. <a data-download href="#">Didn't start? Download again</a></span></p>
+  <h1 data-title>Install HandsOff</h1>
   <p>About two minutes. You need a Mac with Apple Silicon on macOS 14 or later, and an email address.</p>
 
-  <h2>1. Download and move it to Applications</h2>
-  <ol>
-    <li>Download <b>HandsOff.dmg</b> and open it.</li>
-    <li>Drag <b>HandsOff</b> into your <b>Applications</b> folder, then open it from there. It lives in your menu bar as a ✋.</li>
+  <ol class="steps">
+    <li>
+      <div class="pic"><div class="dl">⬇︎ <span><b>HandsOff.dmg</b><br>Downloads</span></div></div>
+      <h3>Open HandsOff.dmg</h3>
+      <p>Click it in your browser's downloads, or double-click it in your Downloads folder.</p>
+    </li>
+    <li>
+      <div class="pic"><div class="cap"><img src="img/icon-512.png" alt="" width="54" height="54" style="border-radius:13px;box-shadow:0 2px 6px rgba(0,0,0,.12)">HandsOff</div><span class="arrow">→</span><div class="cap"><div class="folder"></div>Applications</div></div>
+      <h3>Drag HandsOff to Applications</h3>
+      <p>In the window that opens. Then eject the disk image. Running it from the disk image breaks its permissions later.</p>
+    </li>
+    <li>
+      <div class="pic"><div class="dialog"><b>“HandsOff” is an app downloaded from the Internet. Are you sure you want to open it?</b><div class="b"><span>Cancel</span><span class="on">Open</span></div></div></div>
+      <h3>Open it from Applications</h3>
+      <p>macOS asks once because it came from the internet. Click <b>Open</b>. HandsOff is signed and checked by Apple. It lives in your menu bar as a ✋.</p>
+    </li>
+    <li>
+      <div class="pic"><div class="welcome"><b>Let HandsOff use your Mac</b><div class="row">Control apps <span class="ok">✓ Allowed</span></div><div class="row">See its windows <span class="al">Allow</span></div></div></div>
+      <h3>Follow the welcome</h3>
+      <p>Allow two permissions (macOS reopens HandsOff once; the welcome picks up where you were), then start free with your email: $3 of usage, no card, no key.</p>
+    </li>
   </ol>
 
-
-  <h2>2. Connect Claude</h2>
-  <p>The welcome window offers <b>Start free</b>: type your email, enter the 6-digit code we send, and you have $3 of usage, with no API key and no card. Prefer your own Anthropic API key? Choose <b>My API key</b> and paste one from <a href="https://console.anthropic.com/settings/keys" rel="noopener">console.anthropic.com</a>; it's stored in your Mac's Keychain and you pay Anthropic directly. You can switch any time in Settings › Account.</p>
-
-  <h2>3. Allow two permissions</h2>
-  <ol>
-    <li><b>Accessibility</b>: lets HandsOff read and press controls in apps.</li>
-    <li><b>Screen Recording</b>: lets it see the windows it works in.</li>
-  </ol>
-  <p>HandsOff opens the right System Settings page for each one. Voice asks for the microphone and speech recognition the first time you hold ⌥Space. Settings › Permissions shows them all.</p>
-
-  <h2>4. Hand off your first task</h2>
-  <p>Tap <kbd>⌥ Space</kbd> and try something like:</p>
+  <h2>Then hand off your first task</h2>
+  <p>Press <kbd>⌥ Space</kbd> anywhere and try something like:</p>
   <ul class="checks">
     <li>"What's the top story on Hacker News right now?"</li>
     <li>"Every weekday at 8, tell me the weather and my first meeting"</li>
     <li>"Download last month's invoices from my billing portal into Documents"</li>
   </ul>
-  <p>Keep working. When it needs you, a small card drops from the menu bar with one button to open the task.</p>
+  <p>Keep working. When it needs you, the ✋ in the menu bar gets an orange dot and a small card drops down with one button to open the task.</p>
 
-  <h2>Optional: connect your coding agents</h2>
-  <p>Settings › Connected agents adds HandsOff to Claude Code, Codex, Claude Desktop and Cursor with one click. Then ask your agent things like "have HandsOff check the Stripe dashboard for failed payments today".</p>
+  <h2>Optional: connect your agents</h2>
+  <p>If you use Claude Code, Codex, Claude Desktop or Cursor, the welcome (or Settings › Connected agents) connects them with one click. Then your agent can hand HandsOff the parts it can't do itself, like "have HandsOff check the Stripe dashboard for failed payments today".</p>
+
+  <h2>Your own API key instead</h2>
+  <p>On the welcome's second step, choose <b>Use your own key</b> and paste an Anthropic API key from <a href="https://console.anthropic.com/settings/keys" rel="noopener">console.anthropic.com</a>. It's stored in your Mac's Keychain and you pay Anthropic directly. You can switch any time in Settings › Account.</p>
 
   <h2>Uninstall</h2>
-  <p>Quit HandsOff from the menu bar and move it to the Trash. Its data lives in <code>~/Library/Application Support/HandsOff</code>; delete that folder to remove history, memory and schedules. Sign-ins for its browser are kept in <code>~/Library/WebKit/com.ayobamiu.handsoff</code> and <code>~/Library/HTTPStorages/com.ayobamiu.handsoff</code>, and its log in <code>~/Library/Logs/HandsOff.log</code>; delete those too to remove everything. Your API key is in Keychain Access, listed as "com.ayobamiu.handsoff".</p>
+  <p>Quit HandsOff from the menu bar and move it to the Trash. Its data lives in <code>~/Library/Application Support/HandsOff</code>; delete that folder to remove history, memory and schedules. Sign-ins for its browser are kept in <code>~/Library/WebKit/com.ayobamiu.handsoff</code> and <code>~/Library/HTTPStorages/com.ayobamiu.handsoff</code>, and its log in <code>~/Library/Logs/HandsOff.log</code>; delete those too to remove everything. Your API key or credit code is in Keychain Access, listed as "com.ayobamiu.handsoff".</p>
 </main>
 <footer><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="https://github.com/Ayobamiu/handsoff-releases/issues/new" rel="noopener">Feedback</a></footer>
 <script src="config.js"></script>
-<script>(function(){var c=window.HANDSOFF||{};document.querySelectorAll('[data-download]').forEach(function(a){a.href=c.downloadUrl||c.fallbackUrl||'index.html#get';});})();</script>
+<script>
+// Like a browser's own download page: arriving with ?download starts the download here and shows the steps.
+(function () {
+  var c = window.HANDSOFF || {};
+  var url = c.downloadUrl || c.fallbackUrl;
+  document.querySelectorAll('[data-download]').forEach(function (a) { a.href = url; });
+  if (location.search.indexOf('download') !== -1 && c.downloadUrl) {
+    document.body.classList.add('downloading');
+    document.querySelector('[data-title]').textContent = 'Almost there: install HandsOff';
+    setTimeout(function () { location.href = c.downloadUrl; }, 400);
+  }
+})();
+</script>
 </body>
 </html>
