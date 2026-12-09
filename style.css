@@ -46,6 +46,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; text-decoration: none; }
 .brand img { border-radius: 6px; }
+@media (prefers-color-scheme: dark) { .brand img { box-shadow: 0 0 0 1px #3d3c37; } }
 .nav nav { display: flex; align-items: center; gap: 24px; font-size: 14px; }
 .nav nav a:not(.btn) { color: var(--muted); text-decoration: none; }
 .nav nav a:not(.btn):hover { color: var(--text); }
