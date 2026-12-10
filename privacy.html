@@ -16,30 +16,42 @@
 </header>
 <main class="doc">
   <h1>Privacy</h1>
-  <p><i>Last updated December 6, 2026.</i></p>
-  <p>HandsOff is a Mac app. It has no accounts and no analytics. This page lists everything it sends off your Mac, and where.</p>
+  <p><i>Last updated December 10, 2026.</i></p>
+  <p>HandsOff is a Mac app. You sign in with your email so we know who uses it, and it tells us how it's used so we can see what works and fix what doesn't. This page lists everything it sends off your Mac, and where. We don't sell any of it or share it with advertisers.</p>
 
-  <h2>What leaves your Mac</h2>
+  <h2>Your account</h2>
+  <p>To sign in, you give your email and type the 6-digit code we send (through Resend). Our server keeps your email, when you joined, your credit and payments, and a one-way hash of your Mac's hardware ID and of your network address (to stop free credit being claimed over and over). Card payments are handled by Stripe; we never see your card.</p>
+
+  <h2>How you use HandsOff</h2>
+  <p>So we can see what works and where tasks get stuck, the app sends our server:</p>
   <ul>
-    <li><b>To Anthropic, to do a task.</b> Your request, the text of the pages and apps it works in, and screenshots of the windows it works in, sent to the Claude API. Anthropic handles this data under <a href="https://www.anthropic.com/legal/commercial-terms" rel="noopener">its commercial terms</a> and <a href="https://www.anthropic.com/legal/privacy" rel="noopener">privacy policy</a>.</li>
-    <li><b>Through HandsOff's server, only if you use HandsOff credit</b> (the free start or a credit pack). Your requests pass through our server on their way to Anthropic so the cost can be taken from your credit. The server stores your email address, your credit and payments, a one-way hash of your Mac's hardware ID and of your network address (to stop free credit being claimed over and over), and for each step the model used, the tokens and what it cost. It never stores what's in a request or reply. Email codes are sent through Resend; card payments are handled by Stripe, and we never see your card. Email <a href="mailto:privacy@usehandsoff.com">privacy@usehandsoff.com</a> and we delete all of it. With your own API key, none of this applies.</li>
+    <li>When you open it, and which version you have.</li>
+    <li>For each task: where it started (you, another app's agent, or a schedule), the names of the sites and apps it used, how many steps it took, how long, whether it worked or why it stopped, and what it cost.</li>
+    <li>The words of what you asked for, and the short answer it gave you, with email addresses, phone, card and account numbers, and anything called a password or code taken out first. You can turn this off in Settings › Account › Share what I ask for.</li>
+  </ul>
+  <p>It never sends the text of the pages it reads, screenshots, passwords or sign-ins, or what it types into forms. Only HandsOff's maker can read this data. We keep it while your account exists; email <a href="mailto:privacy@usehandsoff.com">privacy@usehandsoff.com</a> and we delete your account and everything about it.</p>
+
+  <h2>What leaves your Mac to do a task</h2>
+  <ul>
+    <li><b>To the AI model.</b> Your request, the text of the pages and apps it works in, and screenshots of the windows it works in, are sent to Anthropic's Claude API, which does the thinking. Anthropic handles this data under <a href="https://www.anthropic.com/legal/commercial-terms" rel="noopener">its commercial terms</a> and <a href="https://www.anthropic.com/legal/privacy" rel="noopener">privacy policy</a>.</li>
+    <li><b>Through HandsOff's server, only when you pay with HandsOff credit.</b> Those requests pass through our server on their way to the model so the cost can be taken from your credit. For each step it keeps the model used, the tokens and what it cost, never what's in the request or reply. With your own API key, requests go straight to the model, not through us.</li>
     <li><b>To the sites you ask it to use.</b> HandsOff's browser visits websites like any browser, signed in as you where you've signed in.</li>
     <li><b>To GitHub, to check for updates.</b> Once a day it downloads the public update feed from GitHub. No personal data is sent.</li>
-    <li><b>Feedback, only when you choose.</b> Menu bar › Send Feedback opens a new public GitHub issue in your browser, prefilled with the app version, macOS version, whether two permissions are on, and how Claude is connected. Never a key, or anything from a task. You can edit or discard it before posting.</li>
+    <li><b>Feedback, only when you choose.</b> Menu bar › Send Feedback opens a new public GitHub issue in your browser, prefilled with the app version, macOS version, whether two permissions are on, and how it's connected. Never a key, or anything from a task. You can edit or discard it before posting.</li>
   </ul>
 
   <h2>What stays on your Mac</h2>
   <ul>
-    <li>Your API key or HandsOff credit code, in your Mac's Keychain.</li>
-    <li>Conversations, run logs, memory, schedules and usage, as files in <code>~/Library/Application Support/HandsOff</code>.</li>
+    <li>Your API key and HandsOff sign-in, in your Mac's Keychain.</li>
+    <li>Conversations, run logs, memory and schedules, as files in <code>~/Library/Application Support/HandsOff</code>.</li>
     <li>Sign-ins in HandsOff's browser. When you choose to copy a site's sign-in from another browser, HandsOff reads only that site's cookies, only when you click (or, if you allowed it, when a scheduled task needs that site), and keeps them in its own browser.</li>
   </ul>
 
   <h2>What we don't do</h2>
   <ul>
-    <li>No tracking, analytics or ads in the app.</li>
-    <li>No HandsOff server sits between you and Anthropic when you use your own key.</li>
-    <li>We never store or read your tasks, pages, screenshots or sign-ins. With your own key they never reach us at all.</li>
+    <li>No ads, and no third-party trackers or analytics companies in the app.</li>
+    <li>We don't sell your data or share it with anyone, except the services named on this page that make HandsOff work.</li>
+    <li>We never store your pages, screenshots or sign-ins.</li>
   </ul>
   <p>This website loads the Inter font from Google Fonts and is hosted on GitHub Pages, which keeps standard server logs.</p>
 
